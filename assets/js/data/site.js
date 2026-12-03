@@ -542,8 +542,6 @@ export const staff = [
   { sl: 54, name: null, post: 'Group D Staff', group: 'Group D Staff', kind: 'nonTeaching', qualification: null, vacant: true, photo: null },
   { sl: 55, name: 'Sri Kausik Kumar Konar', post: 'Computer Teacher', group: 'Computer Teacher', kind: 'teaching', qualification: 'B.Com. (Hons.), Computer ‘O’ Level', phone: '92318 40176', tel: '+919231840176', email: 'kausikkonar@gmail.com', photo: 'assets/img/staff/kausik-konar.jpg' },
   { sl: 56, name: 'Sri Arnab Das', post: 'ICT Teacher', group: 'ICT Teacher', kind: 'teaching', qualification: 'B.C.A., M.Sc. (1st Class)', email: 'adarnabd11@gmail.com', photo: 'assets/img/staff/arnab-das.jpg' },
-  /* Filed a form response but was not on the roster the office published. */
-  { sl: 57, name: 'Sri Subhadeep Basu', post: 'Computer Teacher', group: 'Computer Teacher', kind: 'teaching', qualification: 'B.C.A.', phone: '99038 14352', tel: '+919903814352', email: 'subhadeepbasu007@gmail.com', photo: 'assets/img/staff/subhadeep-basu.jpg' },
 ];
 
 /**
