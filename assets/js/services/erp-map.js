@@ -130,10 +130,10 @@ const digits = (value) => String(value || '').replace(/\D+/g, '');
  * the reason an application bounces. To carry a new one, give it a student
  * field in BOTH tenants (Website → Admission form in Chalked) and add it here.
  *
- * Deliberately absent: `class` and `nameEn` (they are `class_name` and `name`
- * at the top of the body), and `aadhaar`, `pen`, `apaar`, `micr` — Chalked
- * keeps those as unique student identifiers and does not take them from a
- * public form.
+ * Deliberately absent: `class` and `nameEn` — they are `class_name` and `name`
+ * at the top of the body. Aadhaar, PEN and APAAR are unique identifiers in
+ * Chalked; it accepts them from this form and checks them only for format,
+ * never against other students, so the office meets a clash when it admits.
  */
 export const CHALKED_KEYS = {
   nameBn: 'name_bn',
@@ -143,6 +143,9 @@ export const CHALKED_KEYS = {
   religion: 'religion',
   bloodGroup: 'blood_group',
   bpl: 'bpl',
+  aadhaar: 'aadhaar',
+  pen: 'pen_number',
+  apaar: 'apaar_id',
   father: 'father_name',
   fatherOccupation: 'father_occupation',
   mother: 'mother_name',
@@ -161,6 +164,7 @@ export const CHALKED_KEYS = {
   bankName: 'bank_name',
   branchName: 'bank_branch',
   ifsc: 'bank_ifsc',
+  micr: 'bank_micr',
 };
 
 /** Where the form's wording of a choice is not Chalked's. Chalked matches a
@@ -169,6 +173,11 @@ const CHALKED_VALUES = {
   religion: { Other: 'Others' },
   /* the form prints a true minus sign (−); Chalked's options use a hyphen */
   bloodGroup: (v) => v.replace(/\u2212/g, '-'),
+  /* typed with spaces ("1234 5678 9012"); Chalked holds the digits — Aadhaar's
+     field is twelve characters long */
+  aadhaar: (v) => v.replace(/\D+/g, ''),
+  apaar: (v) => v.replace(/\D+/g, ''),
+  micr: (v) => v.replace(/\D+/g, ''),
 };
 
 const ROMAN = { I: 1, V: 5, X: 10 };

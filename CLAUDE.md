@@ -137,8 +137,8 @@ Written down so they are not rediscovered from scratch each time:
   mapped through `CHALKED_KEYS` in `services/erp-map.js` — and the reference a
   family prints is Chalked's (`ADM-…`). The Google Sheet is no longer written;
   `integrations/admission-sheet/` is kept only for a site with the switch off.
-  Aadhaar, PEN, APAAR and MICR are not sent (Chalked refuses unique
-  identifiers on a public form): they reach the office on the printed PDF.
+  Every question is stored, Aadhaar, PEN, APAAR and MICR included (Chalked
+  checks those for format only, never against other students).
   Enquiries go to Chalked too (Website → Queries). Notices and gallery come
   from `purba-barasat`'s CMS and fall back to `site.js` while it has none.
 - The three legal pages were written from supplied templates and have not

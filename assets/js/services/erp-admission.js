@@ -9,11 +9,10 @@
  * as it always has, to the website's `W-` reference, which tells the office the
  * printout never arrived online.
  *
- * What does NOT travel: Aadhaar, PEN, APAAR and MICR. Chalked keeps the first
- * three as unique identifiers and will not take one from a public form (a
- * refusal would tell a stranger who is already enrolled), and has no MICR
- * field. They are on the printed PDF the family brings in; the office enters
- * them when it admits the child.
+ * Every question travels, Aadhaar, PEN, APAAR and MICR included. Chalked
+ * checks those identifiers for format only — never whether another student
+ * already holds one, which would tell a stranger who is enrolled — so the
+ * office meets any clash when it admits the child.
  *
  * RETRIES. Chalked has no idempotency key, so a retry after a timeout may file
  * a second application for the same child. With Chalked the only register, a
