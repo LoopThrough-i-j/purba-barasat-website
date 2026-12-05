@@ -139,6 +139,9 @@ Written down so they are not rediscovered from scratch each time:
   `integrations/admission-sheet/` is kept only for a site with the switch off.
   Every question is stored, Aadhaar, PEN, APAAR and MICR included (Chalked
   checks those for format only, never against other students).
+  Chalked's admission form stays switched ON all year: the window dates in
+  `admissionWindow` (`site.js`) are the only thing that opens and closes
+  applications, so update them each session.
   Enquiries go to Chalked too (Website → Queries). Notices and gallery come
   from `purba-barasat`'s CMS and fall back to `site.js` while it has none.
 - The three legal pages were written from supplied templates and have not

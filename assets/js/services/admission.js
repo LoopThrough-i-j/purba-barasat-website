@@ -49,9 +49,10 @@ export class AdmissionClosedError extends Error {}
  * it has closed.
  *
  * Both ends are compared as instants, so the office's +05:30 deadline is the
- * same moment everywhere. Only the clock on the applicant's own device can be
- * wrong, which is why Code.gs checks the window again on the server — that is
- * the copy that decides whether a row is written.
+ * same moment everywhere. With `features.erp` on, THIS is the only gate:
+ * Chalked's form is left switched on all year on purpose, so the dates here
+ * decide when families can apply. (With the switch off, Code.gs checks the
+ * window again on the server.)
  */
 export function admissionWindowState(now = new Date()) {
   const at = now.getTime();
