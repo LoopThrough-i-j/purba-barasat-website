@@ -54,16 +54,21 @@ Google re-checks periodically and **drops the Search Console property** if the
 proof has gone. Either one alone is enough; both exist so a careless tidy-up
 cannot un-verify us.
 
-## 3. The admission form writes to live Google Sheets
+## 3. The admission form writes to live Chalked
 
-`integrations/admission-sheet/Code.gs` is deployed as an Apps Script web app.
-Two spreadsheets hold **real applications from real families**.
+With `features.erp` on, every application goes to the school's Chalked
+register (`purba-barasat` / `pbab-english`), which holds **real applications
+from real families**. The office admits from there.
 
-- **Never submit a test application against the live endpoint.** Use
+- **Never submit a test application against the live tenants.** To test the
+  real transport, point `config.erp.tenants` and `contentTenant` at
+  `purba-barasat-test` in a local, uncommitted edit (it must allow your origin
+  and have its admission form on), and delete the rows afterwards. Otherwise use
   `setSubmitAdapter()` from `assets/js/services/admission.js` to swap in a
   stub; the real transport then never runs. A reference the stub invents
   (`…/TEST-0001`) proves nothing was written.
-- Changing `Code.gs` requires a **manual redeploy** in the Apps Script editor
+- With the switch off the form writes to two Google Sheets through
+  `integrations/admission-sheet/Code.gs` instead. Changing `Code.gs` requires a **manual redeploy** in the Apps Script editor
   (Deploy → Manage deployments → New version), which keeps the same `/exec`
   URL so `assets/js/config.js` needs no edit. Run `checkStreams()` first.
 - Adding a class to a medium needs **no** `Code.gs` change: `classNumeral_()`
@@ -127,12 +132,14 @@ Written down so they are not rediscovered from scratch each time:
 - `Bidyapith` vs `Bidyapeeth`: the site uses *Bidyapith*, the letterhead and
   the Maps listing use *Bidyapeeth*. Settle it before any bank or payment
   gateway paperwork.
-- **Chalked is switched on** (`features.erp` in `site.js`). Applications still
-  go to the sheet FIRST — it mints the PBAB number — and are then copied to
-  Chalked (`purba-barasat` for Bengali, `pbab-english` for English), mapped
-  through `CHALKED_KEYS` in `services/erp-map.js`. Enquiries go to Chalked
-  alone (Website → Queries); no sheet keeps a copy. Notices and gallery come
+- **Chalked is switched on** (`features.erp` in `site.js`). Applications go to
+  Chalked ONLY — `purba-barasat` for Bengali, `pbab-english` for English,
+  mapped through `CHALKED_KEYS` in `services/erp-map.js` — and the reference a
+  family prints is Chalked's (`ADM-…`). The Google Sheet is no longer written;
+  `integrations/admission-sheet/` is kept only for a site with the switch off.
+  Aadhaar, PEN, APAAR and MICR are not sent (Chalked refuses unique
+  identifiers on a public form): they reach the office on the printed PDF.
+  Enquiries go to Chalked too (Website → Queries). Notices and gallery come
   from `purba-barasat`'s CMS and fall back to `site.js` while it has none.
-  Aadhaar, PEN, APAAR and MICR are in the sheet only.
 - The three legal pages were written from supplied templates and have not
   been reviewed by an advocate.

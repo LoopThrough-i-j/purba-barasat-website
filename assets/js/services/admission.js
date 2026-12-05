@@ -230,9 +230,8 @@ export function draftReference(draft, medium) {
  * opaque — we would lose the reference and could not tell success from
  * failure.)
  */
-/* Exported because the ERP adapter in erp-admission.js writes through it
-   rather than instead of it: the PBAB/27/B/V/00001 series is minted by
-   the Apps Script counter, and nothing in a static site can mint it. */
+/* The transport while `features.erp` is off. With it on, erp-admission.js
+   replaces it and the sheet is not written at all. */
 export async function postToSheet({ data, clientRef, medium }) {
   const endpoint = config.admissionEndpoint;
   if (!endpoint) return { synced: false, syncError: 'not-configured' };
