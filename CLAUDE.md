@@ -127,12 +127,12 @@ Written down so they are not rediscovered from scratch each time:
 - `Bidyapith` vs `Bidyapeeth`: the site uses *Bidyapith*, the letterhead and
   the Maps listing use *Bidyapeeth*. Settle it before any bank or payment
   gateway paperwork.
-- **Chalked is wired but switched off** (`features.erp` in `site.js`). Before
-  turning it on: the Bengali tenant (`purba-barasat`) has its online admission
-  form switched OFF in Chalked, so Bengali applications would land in the sheet
-  only; and its notices/gallery are empty, so the site keeps showing
-  `site.js`. The English tenant accepts the mapped fields
-  (`CHALKED_KEYS` in `services/erp-map.js`). Enquiries go to Chalked alone
-  when the switch is on — there is no sheet behind them.
+- **Chalked is switched on** (`features.erp` in `site.js`). Applications still
+  go to the sheet FIRST — it mints the PBAB number — and are then copied to
+  Chalked (`purba-barasat` for Bengali, `pbab-english` for English), mapped
+  through `CHALKED_KEYS` in `services/erp-map.js`. Enquiries go to Chalked
+  alone (Website → Queries); no sheet keeps a copy. Notices and gallery come
+  from `purba-barasat`'s CMS and fall back to `site.js` while it has none.
+  Aadhaar, PEN, APAAR and MICR are in the sheet only.
 - The three legal pages were written from supplied templates and have not
   been reviewed by an advocate.
