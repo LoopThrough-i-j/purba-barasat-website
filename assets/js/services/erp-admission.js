@@ -17,7 +17,7 @@
  * application, not an update. That shapes the retry rule below.
  */
 import { config } from '../config.js';
-import { erpErrorKind, erpPost } from './erp.js';
+import { erpErrorKind, erpGet, erpPost } from './erp.js';
 import { admissionPayload } from './erp-map.js';
 import { postToSheet, setSubmitAdapter } from './admission.js';
 
@@ -42,12 +42,25 @@ function safeToRepeat(erpError) {
   return erpError === 'network' || erpError === 'rate-limited';
 }
 
-async function postToChalked({ data, clientRef, medium, websiteRef }) {
+/* The keys each tenant's live admission form defines, fetched once per page
+   load. Sending only these is what keeps one tenant's missing field from
+   refusing a whole application. A failed read sends the full mapped set and
+   lets Chalked judge it — the sheet already has the application either way. */
+const knownFields = {};
+function fieldsOf(tenant) {
+  if (!knownFields[tenant]) {
+    knownFields[tenant] = erpGet(tenant, '/admission-form')
+      .then((form) => new Set((form.fields || []).map((f) => f.key)))
+      .catch(() => { delete knownFields[tenant]; return null; });
+  }
+  return knownFields[tenant];
+}
+
+async function postToChalked({ data, medium }) {
+  const tenant = tenantFor(medium);
   try {
-    const out = await erpPost(
-      tenantFor(medium), '/admissions',
-      admissionPayload({ data, medium, clientRef, websiteRef }),
-    );
+    const known = await fieldsOf(tenant);
+    const out = await erpPost(tenant, '/admissions', admissionPayload({ data, medium, known }));
     return out?.reference
       ? { erpReference: out.reference, erpSynced: true, erpError: null }
       : { erpReference: null, erpSynced: false, erpError: 'rejected' };
@@ -68,9 +81,7 @@ export async function erpSubmitAdapter({ data, clientRef, medium, previous }) {
     return { ...sheet, erpReference: null, erpSynced: false, erpError: previous.erpError };
   }
 
-  const erp = await postToChalked({
-    data, clientRef, medium, websiteRef: sheet.reference,
-  });
+  const erp = await postToChalked({ data, medium });
   return { ...sheet, ...erp };
 }
 

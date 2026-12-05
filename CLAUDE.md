@@ -127,5 +127,12 @@ Written down so they are not rediscovered from scratch each time:
 - `Bidyapith` vs `Bidyapeeth`: the site uses *Bidyapith*, the letterhead and
   the Maps listing use *Bidyapeeth*. Settle it before any bank or payment
   gateway paperwork.
+- **Chalked is wired but switched off** (`features.erp` in `site.js`). Before
+  turning it on: the Bengali tenant (`purba-barasat`) has its online admission
+  form switched OFF in Chalked, so Bengali applications would land in the sheet
+  only; and its notices/gallery are empty, so the site keeps showing
+  `site.js`. The English tenant accepts the mapped fields
+  (`CHALKED_KEYS` in `services/erp-map.js`). Enquiries go to Chalked alone
+  when the switch is on — there is no sheet behind them.
 - The three legal pages were written from supplied templates and have not
   been reviewed by an advocate.
